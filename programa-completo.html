@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Programa de Segurança da Informação e Privacidade</title><style>@page{size:A4;margin:18mm 16mm 18mm 16mm}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:#1f2328;font-size:10.5pt;line-height:1.45}
+.cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #c9066e;padding-bottom:6px;margin-bottom:14px}
+.marca{font-weight:800;font-size:16pt;color:#c9066e;letter-spacing:.5px}.cod{font-size:8.5pt;color:#5f6368}
+h1{font-size:17pt;margin:4px 0 8px}h2{font-size:12pt;margin:16px 0 6px;color:#202124}
+.obj{background:#f4f4f6;border-left:3px solid #c9066e;padding:8px 10px}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.5pt}th,td{border:1px solid #dadce0;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f4f4f6}table.ctrl{margin-top:18px}table.ctrl th{width:28%}mark{background:#fff3a3}
+code{font-family:"Roboto Mono",monospace;font-size:9pt}.sep{page-break-before:always}
+.capa{height:240mm;display:flex;flex-direction:column;justify-content:center}.capa h1{font-size:26pt}main{max-width:820px;margin:0 auto;padding:32px 20px 60px}body{font-size:16px}.capa{height:auto;padding:20px 0 30px}.capa h1{font-size:28px}.sep{border-top:2px solid #c9066e;margin-top:48px;padding-top:24px}table a{color:#c9066e}.topo{font-size:13px;margin-top:20px}@media print{main{padding:0}.sep{border:0;margin:0;padding:0}.topo{display:none}.capa{height:240mm}}</style></head><body><main><div class="capa"><div class="marca" style="font-size:22pt">Komoa</div><h1>Programa de Segurança da Informação e Privacidade</h1>
+<p>45.170.531 Aquila de Carvalho Rocha (nome comercial: Komoa) · CNPJ 45.170.531/0001-60</p><p>Versão 1.0 · vigente desde 10/12/2026 · revisão anual (próxima: 12/2027) ou quando houver mudança relevante</p>
+<table><tr><td><a href="#d1">POL-SI-01</a></td><td><a href="#d1">Política de Segurança da Informação</a></td></tr><tr><td><a href="#d2">POL-SI-02</a></td><td><a href="#d2">Segurança de Rede, Terminais e Antivírus</a></td></tr><tr><td><a href="#d3">POL-SI-03</a></td><td><a href="#d3">Linha de Base de Segurança Operacional</a></td></tr><tr><td><a href="#d4">POL-SI-04</a></td><td><a href="#d4">Controle de Acesso e Privilégio Mínimo</a></td></tr><tr><td><a href="#d5">POL-SI-05</a></td><td><a href="#d5">Classificação de Dados e Criptografia</a></td></tr><tr><td><a href="#d6">POL-SI-06</a></td><td><a href="#d6">Resposta a Incidentes de Segurança</a></td></tr><tr><td><a href="#d7">POL-SI-07</a></td><td><a href="#d7">Gestão de Vulnerabilidades e Ameaças</a></td></tr><tr><td><a href="#d8">POL-PD-08</a></td><td><a href="#d8">Proteção de Dados Pessoais (LGPD), Direitos dos Titulares, Retenção e Exclusão</a></td></tr><tr><td><a href="#d9">POL-PD-09</a></td><td><a href="#d9">Política de Privacidade</a></td></tr></table><p>Encarregado (DPO): Aquila Rocha · aquila.c.rocha@gmail.com</p></div><div class="sep" id="d1"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-01 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Política de Segurança da Informação</h1><p class="obj"><b>Objetivo.</b> estabelecer o programa de segurança da informação da Komoa, as responsabilidades e os controles mínimos que protegem a confidencialidade, a integridade e a disponibilidade dos dados próprios, de clientes, de vendedores e de compradores dos marketplaces.</p><h2>1. Princípios</h2><ul>
+<li><b>Confidencialidade:</b> cada dado só é acessado por quem precisa dele para trabalhar (privilégio mínimo).</li>
+<li><b>Integridade:</b> alterações em dados e sistemas são registradas, revisadas e reversíveis.</li>
+<li><b>Disponibilidade:</b> os sistemas têm cópia de segurança, monitoramento e plano de recuperação.</li>
+<li><b>Privacidade desde a concepção:</b> coletamos o mínimo de dado pessoal necessário (LGPD, Lei 13.709/2018).</li>
+<li><b>Segredo nunca em texto aberto:</b> chaves, tokens e senhas ficam em cofre, nunca em código, planilha, e-mail ou chat.</li></ul>
+<h2>Ambiente coberto</h2><ul>
+<li><b>Banco de dados e serviços de aplicação:</b> Supabase (PostgreSQL gerenciado) hospedado na AWS, região <b>sa-east-1 (São Paulo, Brasil)</b>, com Edge Functions e cofre de segredos (Vault).</li>
+<li><b>Aplicação web interna (Hub):</b> página estática hospedada na Vercel, sem armazenar dados pessoais; todos os dados ficam no banco.</li>
+<li><b>Código-fonte:</b> repositórios privados no GitHub, com verificação automática de segredos e de sintaxe a cada envio (CI).</li>
+<li><b>Integrações:</b> ERP Bling e APIs oficiais dos marketplaces (Mercado Livre, Shopee, TikTok Shop, Amazon, Magalu), sempre por OAuth.</li>
+<li><b>Identidade:</b> login único pelo Google (OAuth), somente por convite.</li>
+<li><b>Estações de trabalho:</b> computadores e celulares usados pela equipe para acessar os sistemas.</li></ul>
+<h2>2. Papéis e responsabilidades</h2><table><tr><th>Papel</th><th>Responsabilidade</th></tr>
+<tr><td>Direção (Aquila de Carvalho Rocha, titular)</td><td>Aprovar esta política, garantir recursos e decidir sobre riscos aceitos.</td></tr>
+<tr><td>Encarregado de Segurança e Privacidade / DPO (Aquila Rocha)</td><td>Manter o programa, revisar acessos, coordenar incidentes, responder titulares e autoridades.</td></tr>
+<tr><td>Responsável técnico</td><td>Aplicar os controles técnicos, revisar mudanças no banco e no código, aplicar correções de segurança.</td></tr>
+<tr><td>Todos os colaboradores e prestadores</td><td>Cumprir esta política, proteger suas credenciais e comunicar qualquer suspeita de incidente imediatamente.</td></tr></table>
+<h2>3. Conjunto de políticas do programa</h2><table><tr><th>Código</th><th>Documento</th></tr>
+<tr><td>POL-SI-01</td><td>Política de Segurança da Informação (este documento)</td></tr>
+<tr><td>POL-SI-02</td><td>Segurança de Rede, Terminais e Antivírus</td></tr>
+<tr><td>POL-SI-03</td><td>Linha de Base de Segurança Operacional</td></tr>
+<tr><td>POL-SI-04</td><td>Controle de Acesso e Privilégio Mínimo</td></tr>
+<tr><td>POL-SI-05</td><td>Classificação de Dados e Criptografia</td></tr>
+<tr><td>POL-SI-06</td><td>Resposta a Incidentes</td></tr>
+<tr><td>POL-SI-07</td><td>Gestão de Vulnerabilidades e Ameaças</td></tr>
+<tr><td>POL-PD-08</td><td>Proteção de Dados Pessoais (LGPD), Direitos dos Titulares, Retenção e Exclusão</td></tr>
+<tr><td>POL-PD-09</td><td>Política de Privacidade (pública)</td></tr></table>
+<h2>4. Requisitos gerais</h2><ul>
+<li>Todo colaborador e prestador assina termo de confidencialidade e recebe esta política na entrada; a ciência é renovada anualmente.</li>
+<li>Treinamento de conscientização em segurança e privacidade na entrada e uma vez por ano (phishing, senhas, uso de IA, manuseio de dados).</li>
+<li>Fornecedores que tratam dados (nuvem, ERP, marketplaces) são avaliados quanto a segurança e contrato de tratamento de dados.</li>
+<li>Mudanças em produção passam por revisão, ensaio e registro, com procedimento de desfazer documentado.</li>
+<li>Cópias de segurança diárias do banco de dados, com restauração testada ao menos uma vez por ano.</li>
+<li>Descumprimento desta política pode levar a medidas disciplinares e contratuais.</li></ul><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d2"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-02 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Segurança de Rede, Terminais e Antivírus</h1><p class="obj"><b>Objetivo.</b> definir como a rede é segmentada e monitorada e como os terminais (computadores e celulares) são protegidos contra malware.</p><h2>1. Segregação de rede</h2><ul>
+<li><b>Produção separada do escritório:</b> os dados ficam em nuvem gerenciada (Supabase/AWS São Paulo), em rede isolada do provedor; nenhum dado de cliente fica em servidor local ou computador da equipe.</li>
+<li><b>Banco sem acesso direto pela internet para usuários:</b> o acesso aos dados é feito só pela API com autenticação e Row Level Security (RLS) em todas as tabelas; funções internas ficam em um esquema não exposto à API (<code>interno</code>).</li>
+<li><b>Serviços separados por papel:</b> cada integração (ERP, cada marketplace) usa credencial e papel de banco próprios, com permissão só nas funções de que precisa.</li>
+<li><b>Rede do escritório:</b> Wi-Fi com WPA2/WPA3 e senha forte; rede de visitantes separada da rede de trabalho; roteador com senha de administrador trocada e firmware atualizado.</li>
+<li><b>Acesso remoto:</b> só por serviços com HTTPS e login com MFA; não há portas de acesso remoto (RDP/SSH) abertas para a internet.</li></ul>
+<h2>2. Monitoramento e prevenção de ameaças</h2><ul>
+<li>Proteções do provedor de nuvem: firewall, proteção contra DDoS e limitação de requisições (rate limit) nas APIs.</li>
+<li>Registros (logs) de acesso, das funções de servidor e das rotinas agendadas, revisados pelo painel de Diagnóstico e com alertas automáticos no Slack em caso de falha.</li>
+<li>Alertas de conexão: renovação de credenciais monitorada; recusa ou falha repetida gera aviso imediato.</li>
+<li>Registros nunca contêm tokens, senhas ou dados de cartão.</li>
+<li>Assessor de segurança do provedor (Supabase Advisors) e revisão de permissões executados a cada mudança relevante.</li></ul>
+<h2>3. Antivírus e proteção de terminais</h2><ul>
+<li>Todo computador usado para trabalho tem <b>antivírus/antimalware ativo e atualizado</b> (Microsoft Defender no Windows; XProtect + Gatekeeper no macOS, com proteção adicional quando definido pelo responsável técnico).</li>
+<li>Atualizações automáticas do sistema operacional e do navegador ligadas.</li>
+<li>Disco criptografado (BitLocker no Windows; FileVault no macOS).</li>
+<li>Firewall do sistema operacional ligado.</li>
+<li>Proibido instalar software pirata ou de origem desconhecida; extensões de navegador só as necessárias.</li>
+<li>Celulares com bloqueio por senha/biometria e sistema atualizado.</li>
+<li>Perda ou roubo de aparelho é tratado como incidente (POL-SI-06): sessões encerradas e senhas trocadas.</li></ul>
+<h2>4. Verificação</h2><p>Trimestralmente o responsável técnico confere, aparelho por aparelho, antivírus ativo, criptografia de disco, firewall e atualizações, e registra o resultado no inventário de ativos.</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d3"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-03 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Linha de Base de Segurança Operacional</h1><p class="obj"><b>Objetivo.</b> fixar as regras mínimas de segurança do dia a dia que toda pessoa com acesso aos sistemas deve cumprir.</p><table><tr><th>Controle</th><th>Regra</th></tr>
+<tr><td>Autenticação multifator (MFA)</td><td>Obrigatória em todas as contas de trabalho: Google (login do Hub), GitHub, Supabase, Vercel, Bling e painéis dos marketplaces. Preferência por aplicativo autenticador ou chave de segurança; SMS só como último recurso.</td></tr>
+<tr><td>Senhas</td><td>Mínimo de 12 caracteres, únicas por serviço, guardadas em gerenciador de senhas. Proibido compartilhar senha ou anotá-la em papel, planilha ou chat. Troca imediata em caso de suspeita.</td></tr>
+<tr><td>Bloqueio de tela</td><td>Automático em no máximo 5 minutos de inatividade; bloquear manualmente (Win+L / Ctrl+Cmd+Q) sempre que sair da mesa.</td></tr>
+<tr><td>Mesa limpa e tela limpa</td><td>Nenhum documento com dado pessoal ou credencial deixado sobre a mesa; etiquetas e notas fiscais impressas descartadas em fragmentadora; cuidado com a tela em locais públicos.</td></tr>
+<tr><td>Login único e por convite</td><td>Acesso ao Hub só com conta Google convidada; sem cadastro aberto, sem senha local.</td></tr>
+<tr><td>E-mail e phishing</td><td>Não abrir anexos ou links inesperados; conferir remetente; nunca informar código de MFA a ninguém; suspeita vai para o canal de segurança.</td></tr>
+<tr><td>Uso de IA</td><td>Ferramentas de IA só as aprovadas pela empresa; proibido colar senhas, tokens ou dados pessoais de compradores em ferramentas não aprovadas.</td></tr>
+<tr><td>Dispositivos</td><td>Antivírus, disco criptografado, firewall e atualizações automáticas (POL-SI-02).</td></tr>
+<tr><td>Saída de colaborador</td><td>Acessos revogados no mesmo dia (POL-SI-04).</td></tr></table>
+<p>O cumprimento é verificado na revisão trimestral de acessos e aparelhos; exceções precisam de aprovação por escrito do Encarregado, com prazo.</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d4"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-04 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Controle de Acesso e Privilégio Mínimo</h1><p class="obj"><b>Objetivo.</b> garantir que o acesso a sistemas e a dados pessoais seja concedido somente na medida necessária para cada função.</p><h2>1. Regras</h2><ul>
+<li><b>Privilégio mínimo:</b> cada pessoa recebe só o papel necessário para a sua função; acesso a dados pessoais de compradores só para quem atende pedidos, devoluções ou faturamento.</li>
+<li><b>Contas individuais:</b> proibido usar conta compartilhada; toda ação é rastreável à pessoa.</li>
+<li><b>Entrada só por convite:</b> o cadastro no Hub depende de convite emitido por Super Administrador, já com o papel definido; contas sem papel não leem nenhum dado.</li>
+<li><b>Papéis definidos:</b> Super Administrador, Administrador, Operador, Operador de armazém e Sem acesso. As permissões ficam no banco (Row Level Security) e não apenas na tela.</li>
+<li><b>Contas de sistema:</b> cada integração usa papel de banco próprio, com permissão só de executar as funções que precisa (ex.: o papel de conexões só executa as funções de conexão).</li>
+<li><b>Credenciais de marketplaces e ERP:</b> obtidas por OAuth, guardadas no cofre (Vault) e nos segredos das funções de servidor; nunca aparecem na tela, em log ou em resposta de API.</li>
+<li><b>Acesso administrativo à nuvem</b> (Supabase, Vercel, GitHub) restrito aos sócios e ao responsável técnico, com MFA.</li></ul>
+<h2>2. Ciclo de vida do acesso</h2><table><tr><th>Momento</th><th>O que acontece</th></tr>
+<tr><td>Entrada</td><td>Gestor pede; Encarregado aprova o papel; convite emitido; termo de confidencialidade assinado.</td></tr>
+<tr><td>Mudança de função</td><td>Papel ajustado no mesmo dia; acessos antigos retirados.</td></tr>
+<tr><td>Saída</td><td>Conta desativada no mesmo dia em todos os sistemas; senhas compartilhadas de serviço, se houver, trocadas.</td></tr>
+<tr><td>Revisão</td><td>Trimestral: lista de usuários e papéis conferida pelo Encarregado; o que não for justificado é removido.</td></tr></table>
+<h2>3. Registro</h2><p>Alterações em papéis e em dados de atendimento ficam registradas com usuário e data; mudanças de papel só podem ser feitas por Super Administrador (regra aplicada no banco).</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d5"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-05 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Classificação de Dados e Criptografia</h1><p class="obj"><b>Objetivo.</b> classificar as informações pelo grau de sensibilidade e definir a proteção obrigatória, incluindo criptografia em trânsito e em repouso.</p><h2>1. Níveis de classificação</h2><table><tr><th>Nível</th><th>Exemplos</th><th>Regras</th></tr>
+<tr><td><b>Restrito</b></td><td>Tokens e chaves de API, senhas, segredos de aplicativo, dados de autenticação</td><td>Só em cofre (Vault/segredos de servidor). Nunca em código, log, tela, e-mail ou chat. Acesso só por sistema.</td></tr>
+<tr><td><b>Confidencial</b></td><td>Dados pessoais de compradores (nome, endereço, telefone, CPF em nota fiscal), dados de pedidos, faturamento, margem, contratos</td><td>Acesso por papel (POL-SI-04), criptografia em trânsito e em repouso, retenção limitada (POL-PD-08), proibido exportar para fora dos sistemas aprovados sem necessidade.</td></tr>
+<tr><td><b>Interno</b></td><td>Processos, relatórios operacionais sem dado pessoal, documentação técnica</td><td>Só para a equipe; não publicar.</td></tr>
+<tr><td><b>Público</b></td><td>Site, política de privacidade, material comercial</td><td>Pode ser divulgado.</td></tr></table>
+<h2>2. Criptografia</h2><ul>
+<li><b>Em trânsito:</b> todo tráfego usa HTTPS com TLS 1.2 ou superior (aplicação, APIs dos marketplaces, ERP, banco de dados). Conexões sem criptografia são proibidas.</li>
+<li><b>Em repouso:</b> banco de dados, cópias de segurança e arquivos ficam em armazenamento criptografado com AES-256 pelo provedor de nuvem; segredos ficam no Supabase Vault, criptografados com chave separada.</li>
+<li><b>Terminais:</b> discos criptografados (BitLocker/FileVault).</li>
+<li><b>Hash:</b> quando o sistema só precisa comparar um valor (ex.: conferir uma chave), guarda-se o hash SHA-256, não o valor.</li>
+<li>Chaves de criptografia são gerenciadas pelo provedor de nuvem; chaves de aplicação são trocadas quando há suspeita de exposição ou saída de pessoa com acesso.</li></ul>
+<h2>3. Manuseio</h2><ul><li>Arquivos com dados confidenciais só nos sistemas aprovados; downloads locais apagados após o uso.</li>
+<li>Descarte: documentos impressos em fragmentadora; aparelhos formatados com apagamento seguro antes de descarte ou troca.</li></ul><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d6"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-06 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Resposta a Incidentes de Segurança</h1><p class="obj"><b>Objetivo.</b> definir como incidentes de segurança e de dados pessoais são comunicados, tratados e notificados, com papéis e prazos claros.</p><h2>1. O que é incidente</h2><p>Qualquer evento que comprometa ou possa comprometer a confidencialidade, integridade ou disponibilidade de dados ou sistemas: acesso indevido, vazamento, credencial exposta, aparelho perdido, malware, fraude, indisponibilidade prolongada.</p>
+<h2>2. Canais de comunicação</h2><ul>
+<li><b>Interno:</b> qualquer pessoa comunica imediatamente ao Encarregado pelo canal de segurança da empresa (mensagem direta no Slack) e por e-mail para aquila.c.rocha@gmail.com.</li>
+<li><b>Externo:</b> vendedores, plataformas parceiras (incluindo TikTok Shop) e titulares podem relatar em aquila.c.rocha@gmail.com ou aquila.c.rocha@gmail.com.</li></ul>
+<h2>3. Papéis</h2><table><tr><th>Papel</th><th>Função no incidente</th></tr>
+<tr><td>Coordenador (Encarregado/DPO)</td><td>Abre o registro, classifica a gravidade, coordena a resposta, decide e faz as notificações.</td></tr>
+<tr><td>Responsável técnico</td><td>Contém, investiga, corrige e recupera; preserva evidências.</td></tr>
+<tr><td>Direção</td><td>Aprova comunicações externas e decisões de negócio.</td></tr>
+<tr><td>Quem descobriu</td><td>Comunica na hora, não apaga evidências, não tenta resolver sozinho.</td></tr></table>
+<h2>4. Etapas e prazos</h2><table><tr><th>Etapa</th><th>O que fazer</th><th>Prazo</th></tr>
+<tr><td>1. Detecção e registro</td><td>Registrar data, hora, o que foi visto e quem viu</td><td>Imediato</td></tr>
+<tr><td>2. Classificação</td><td>Gravidade alta / média / baixa; há dado pessoal envolvido?</td><td>Até 4 h</td></tr>
+<tr><td>3. Contenção</td><td>Revogar e trocar credenciais, desativar contas, bloquear integrações, isolar aparelho</td><td>Até 4 h (alta)</td></tr>
+<tr><td>4. Investigação e erradicação</td><td>Causa raiz, alcance, dados e titulares afetados</td><td>Até 72 h</td></tr>
+<tr><td>5. Notificação</td><td>Plataformas parceiras e vendedores afetados (incluindo TikTok Shop); ANPD e titulares quando houver risco ou dano relevante (art. 48 da LGPD e Resolução CD/ANPD nº 15/2024)</td><td>Parceiros: até 24 h após a confirmação. ANPD e titulares: até 3 dias úteis</td></tr>
+<tr><td>6. Recuperação</td><td>Restaurar serviço e dados a partir de cópia confiável</td><td>Conforme gravidade</td></tr>
+<tr><td>7. Lições aprendidas</td><td>Relatório final, ações corretivas com dono e prazo</td><td>Até 15 dias</td></tr></table>
+<h2>5. Conteúdo da notificação</h2><p>Natureza do incidente, dados e titulares afetados, data, medidas tomadas, riscos, recomendações aos afetados e contato do Encarregado.</p>
+<h2>6. Registro</h2><p>Todo incidente, mesmo sem notificação obrigatória, fica registrado por no mínimo 5 anos. Simulação de resposta a incidente ao menos uma vez por ano.</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d7"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-SI-07 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Gestão de Vulnerabilidades e Ameaças</h1><p class="obj"><b>Objetivo.</b> identificar, avaliar e corrigir vulnerabilidades em sistemas, código, dependências e terminais em prazos definidos.</p><h2>1. Fontes de identificação</h2><ul>
+<li>Assessor de segurança e desempenho do provedor de banco (Supabase Advisors) a cada mudança no banco e mensalmente.</li>
+<li>Verificação automática de segredos e de sintaxe em cada envio de código (CI no GitHub); alertas de dependências vulneráveis (Dependabot) ligados.</li>
+<li>Revisão de código e de permissões antes de cada mudança em produção (RLS, papéis, funções expostas).</li>
+<li>Boletins de segurança dos fornecedores (Supabase, Vercel, GitHub, Bling, marketplaces) e dos sistemas operacionais.</li>
+<li>Relatos de colaboradores, parceiros ou pesquisadores em canal de segurança.</li></ul>
+<h2>2. Classificação e prazos de correção</h2><table><tr><th>Gravidade</th><th>Exemplo</th><th>Prazo</th></tr>
+<tr><td>Crítica</td><td>Segredo exposto, dado pessoal acessível sem login, falha explorada</td><td>Contenção imediata, correção em até 24 h</td></tr>
+<tr><td>Alta</td><td>Permissão excessiva, componente com falha conhecida grave</td><td>Até 7 dias</td></tr>
+<tr><td>Média</td><td>Configuração fraca sem exploração conhecida</td><td>Até 30 dias</td></tr>
+<tr><td>Baixa</td><td>Melhorias de endurecimento</td><td>Até 90 dias</td></tr></table>
+<h2>3. Processo</h2><ol><li>Registrar a vulnerabilidade (o quê, onde, gravidade, dono).</li><li>Corrigir em ambiente controlado, com ensaio e procedimento de desfazer.</li><li>Aplicar em produção em janela sem rotinas em execução.</li><li>Conferir que a correção funcionou e registrar o fechamento.</li><li>Segredo exposto: revogar e trocar sempre; apagar o arquivo não basta.</li></ol>
+<h2>4. Terminais</h2><p>Atualizações automáticas obrigatórias; verificação trimestral de antivírus, criptografia e versões (POL-SI-02).</p>
+<h2>5. Ameaças</h2><p>Monitoramento de alertas dos provedores, falhas de autenticação e alterações de credenciais; indícios de ataque viram incidente (POL-SI-06).</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d8"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-PD-08 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Proteção de Dados Pessoais (LGPD), Direitos dos Titulares, Retenção e Exclusão</h1><p class="obj"><b>Objetivo.</b> definir como a Komoa trata dados pessoais em conformidade com a Lei Geral de Proteção de Dados (Lei 13.709/2018) e com os requisitos das plataformas parceiras.</p><h2>1. Papel da Komoa</h2><p>Nas operações para vendedores, a Komoa atua como <b>operadora</b> de dados pessoais em nome do vendedor (controlador), seguindo as instruções dele e as regras das plataformas (incluindo os termos de dados do TikTok Shop). Para dados de sua própria equipe e clientes, atua como controladora.</p>
+<h2>2. Dados tratados e finalidade</h2><table><tr><th>Dados</th><th>Finalidade</th><th>Base legal</th></tr>
+<tr><td>Dados de pedidos de compradores (nome, endereço de entrega, telefone, itens, valores)</td><td>Emissão de nota fiscal, expedição, rastreio, atendimento, devoluções</td><td>Execução de contrato; obrigação legal (fiscal)</td></tr>
+<tr><td>Dados fiscais (CPF/CNPJ em nota fiscal)</td><td>Emissão e guarda de documentos fiscais</td><td>Obrigação legal</td></tr>
+<tr><td>Dados de contas de vendedores e da equipe</td><td>Acesso aos sistemas, suporte, faturamento</td><td>Execução de contrato; legítimo interesse</td></tr></table>
+<p>Não tratamos dados sensíveis nem dados de pagamento (cartão). Não vendemos nem compartilhamos dados pessoais para publicidade.</p>
+<h2>3. Princípios aplicados</h2><ul><li>Finalidade e necessidade: só os campos necessários são lidos das APIs.</li><li>Segurança: controles das políticas POL-SI-01 a 07.</li><li>Transparência: Política de Privacidade pública (POL-PD-09).</li><li>Responsabilização: registro das operações de tratamento mantido pelo Encarregado.</li></ul>
+<h2>4. Direitos dos titulares e pedidos das plataformas</h2><ul>
+<li>A Komoa apoia vendedores e a TikTok Shop a <b>acessar, corrigir, excluir, anonimizar ou fornecer</b> dados pessoais mediante solicitação dos titulares.</li>
+<li>Pedidos chegam por aquila.c.rocha@gmail.com ou pela plataforma; são registrados e atendidos em até <b>15 dias</b> (ou no prazo menor exigido pela plataforma). Exclusões pedidas pelas plataformas são executadas no prazo definido por elas.</li>
+<li>Dados que precisam ser mantidos por obrigação legal (ex.: notas fiscais, 5 anos) são bloqueados para outros usos e excluídos ao fim do prazo.</li></ul>
+<h2>5. Retenção</h2><table><tr><th>Dado</th><th>Prazo</th></tr>
+<tr><td>Dados de pedidos obtidos das APIs dos marketplaces</td><td>Enquanto necessários para a operação e conforme limites de cada plataforma; depois excluídos ou anonimizados</td></tr>
+<tr><td>Documentos fiscais</td><td>5 anos (legislação tributária)</td></tr>
+<tr><td>Registros de acesso</td><td>6 meses a 1 ano</td></tr>
+<tr><td>Credenciais (tokens)</td><td>Até a revogação da autorização; apagadas na desconexão</td></tr></table>
+<h2>6. Fim da relação contratual</h2><p>Ao término do contrato com um vendedor ou com uma plataforma, a Komoa <b>exclui todos os dados pessoais coletados</b> em até 30 dias (ou no prazo exigido pela plataforma), incluindo cópias de segurança no ciclo seguinte, revoga as credenciais e entrega, se pedido, declaração de exclusão. Só ficam os documentos que a lei obriga a guardar.</p>
+<h2>7. Notificação de violações</h2><p>Violação suspeita ou confirmada é comunicada aos vendedores e às plataformas afetadas (incluindo TikTok Shop) em até 24 h após a confirmação, e à ANPD e aos titulares quando exigido, conforme POL-SI-06.</p>
+<h2>8. Localização dos dados</h2><p>Os dados pessoais são armazenados no <b>Brasil</b> (Supabase/AWS, região São Paulo). Serviços auxiliares (autenticação Google, hospedagem estática da página) podem processar dados técnicos de acesso nos Estados Unidos, com cláusulas contratuais de proteção dos fornecedores.</p>
+<h2>9. Encarregado (DPO)</h2><p>Aquila Rocha · aquila.c.rocha@gmail.com</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p><div class="sep" id="d9"><div class="cab"><div class="marca">Komoa</div><div class="cod">POL-PD-09 · versão 1.0 · vigente desde 10/12/2026</div></div>
+<h1>Política de Privacidade</h1><p class="obj"><b>Objetivo.</b> informar de forma clara como a Komoa coleta, usa, guarda e protege dados pessoais.</p><p><b>45.170.531 Aquila de Carvalho Rocha (nome comercial: Komoa)</b>, CNPJ 45.170.531/0001-60, São Paulo/SP ("Komoa").</p>
+<h2>1. Quais dados tratamos</h2><p>Dados de pedidos feitos em marketplaces por vendedores que atendemos (nome, endereço de entrega, telefone, itens e valores), dados fiscais para emissão de nota fiscal e dados de contato de clientes e parceiros. Não tratamos dados de cartão de pagamento nem dados sensíveis.</p>
+<h2>2. Para que usamos</h2><p>Para emitir notas fiscais, expedir e rastrear pedidos, atender compradores, tratar devoluções e gerar relatórios para o vendedor. Não vendemos dados nem os usamos para publicidade.</p>
+<h2>3. Com quem compartilhamos</h2><p>Apenas com o vendedor responsável pelo pedido, com os marketplaces de origem, com o ERP do vendedor, com transportadoras e armazéns necessários à entrega e com provedores de nuvem que hospedam nossos sistemas, todos sob obrigação de confidencialidade.</p>
+<h2>4. Onde ficam e como protegemos</h2><p>Os dados ficam no Brasil (nuvem AWS, região São Paulo), com criptografia em trânsito e em repouso, acesso restrito por função, autenticação multifator e monitoramento.</p>
+<h2>5. Por quanto tempo</h2><p>Pelo tempo necessário à finalidade e às regras de cada marketplace; documentos fiscais por 5 anos, como exige a lei. Ao fim do contrato, os dados são excluídos.</p>
+<h2>6. Seus direitos</h2><p>Você pode pedir confirmação, acesso, correção, anonimização, exclusão, portabilidade e informações sobre compartilhamento, pelo e-mail aquila.c.rocha@gmail.com. Respondemos em até 15 dias.</p>
+<h2>7. Encarregado (DPO)</h2><p>Aquila Rocha · aquila.c.rocha@gmail.com</p>
+<h2>8. Atualizações</h2><p>Esta política é revisada ao menos uma vez por ano. Última atualização: 10/12/2026.</p><table class="ctrl"><tr><th>Dono do documento</th><td>Encarregado de Segurança e Privacidade (Aquila Rocha)</td></tr>
+<tr><th>Aprovado por</th><td>Aquila de Carvalho Rocha, titular</td></tr><tr><th>Vigência</th><td>10/12/2026</td></tr>
+<tr><th>Revisão</th><td>anual (próxima: 12/2027) ou quando houver mudança relevante</td></tr><tr><th>Aplicação</th><td>Sócios, funcionários, prestadores e qualquer pessoa com acesso a sistemas ou dados tratados pela Komoa.</td></tr></table></div><p class="topo"><a href="#">↑ voltar ao índice</a></p></main></body></html>
